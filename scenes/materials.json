@@ -1,0 +1,32 @@
+// Every material type side by side: matte, mirror, brushed and rough metal, glass and a
+// glowing sphere. Focus is on the middle of the row, so the ends fall slightly out of focus.
+{
+  "render": { "width": 1280, "height": 540, "samples": 256 },
+  "camera": { "position": [0, 1.3, 7.2], "target": [0, 0.45, 0], "fov": 30, "aperture": 0.15 },
+  "sky": { "zenith": [0.18, 0.22, 0.32], "horizon": [0.5, 0.52, 0.55], "ground": [0.1, 0.1, 0.1] },
+
+  "materials": {
+    "floor":   { "type": "diffuse", "color": 0.35 },
+    "matte":   { "type": "diffuse", "color": [0.8, 0.15, 0.1] },
+    "mirror":  { "type": "metal", "color": 0.95 },
+    "brushed": { "type": "metal", "color": [1.0, 0.78, 0.35], "roughness": 0.15 },
+    "rough":   { "type": "metal", "color": [0.6, 0.75, 0.95], "roughness": 0.5 },
+    "glass":   { "type": "glass", "ior": 1.5 },
+    "tinted":  { "type": "glass", "ior": 1.33, "color": [0.7, 0.95, 0.8] },
+    "glow":    { "type": "light", "color": [1.0, 0.35, 0.08], "intensity": 0.9 },
+    "panel":   { "type": "light", "color": 1, "intensity": 2.5 }
+  },
+
+  "objects": [
+    { "type": "quad", "corner": [-30, 0, -30], "u": [0, 0, 60], "v": [60, 0, 0], "material": "floor" },
+    { "type": "quad", "corner": [-3, 4, -1], "u": [6, 0, 0], "v": [0, 0, 2], "material": "panel" },
+
+    { "type": "sphere", "center": [-3.15, 0.45, 0], "radius": 0.45, "material": "matte" },
+    { "type": "sphere", "center": [-2.1, 0.45, 0], "radius": 0.45, "material": "mirror" },
+    { "type": "sphere", "center": [-1.05, 0.45, 0], "radius": 0.45, "material": "brushed" },
+    { "type": "sphere", "center": [0, 0.45, 0], "radius": 0.45, "material": "glass" },
+    { "type": "sphere", "center": [1.05, 0.45, 0], "radius": 0.45, "material": "rough" },
+    { "type": "sphere", "center": [2.1, 0.45, 0], "radius": 0.45, "material": "tinted" },
+    { "type": "sphere", "center": [3.15, 0.45, 0], "radius": 0.45, "material": "glow" }
+  ]
+}

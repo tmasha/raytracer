@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux (GCC),   os: ubuntu-latest,  cxx: g++ }
+          - { name: Linux (Clang), os: ubuntu-latest,  cxx: clang++ }
+          - { name: macOS,         os: macos-latest,   cxx: "" }
+          - { name: Windows,       os: windows-latest, cxx: "" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --preset release
+        env:
+          CXX: ${{ matrix.cxx }}
+      - run: cmake --build --preset release --parallel
+      - run: ctest --preset release
+
+  sanitizers:
+    name: Linux (ASan + UBSan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+        env:
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
